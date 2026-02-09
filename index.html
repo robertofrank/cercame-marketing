@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CercaMe — Descubre cerca. Conecta real.</title>
+
+    <style>
+      :root{
+        --bg:#07080B;
+        --panel:rgba(10,10,14,.72);
+        --stroke:rgba(255,255,255,.12);
+        --text:rgba(255,255,255,.88);
+        --muted:rgba(255,255,255,.62);
+        --muted2:rgba(255,255,255,.52);
+        --red:#FF5864;
+        --red2:rgba(255,88,100,.22);
+        --chip:rgba(255,255,255,.06);
+        --ok:rgba(52,199,89,.18);
+        --warn:rgba(255,184,0,.16);
+        --info:rgba(0,215,255,.12);
+        --vio:rgba(138,92,255,.16);
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(900px 600px at 15% 10%, var(--red2), transparent 55%),
+                    radial-gradient(900px 600px at 85% 25%, var(--vio), transparent 60%),
+                    radial-gradient(900px 700px at 35% 95%, var(--info), transparent 60%),
+                    linear-gradient(135deg,#050608,#0B0C12,#06070B);
+        color:var(--text);
+      }
+      a{color:var(--red); text-decoration:none}
+      a:hover{text-decoration:underline}
+      .wrap{max-width:1040px; margin:0 auto; padding:28px 16px 56px}
+
+      .topbar{
+        padding:18px 18px 14px;
+        border:1px solid var(--stroke);
+        background:rgba(0,0,0,.25);
+        border-radius:18px;
+        backdrop-filter: blur(10px);
+      }
+      .brand{
+        display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      }
+      .title{
+        margin:0;
+        font-size:26px;
+        font-weight:1000;
+        letter-spacing:.2px;
+        line-height:1.08;
+      }
+      .subtitle{
+        margin:10px 0 0;
+        font-size:13.5px;
+        color:var(--muted);
+        line-height:1.45;
+        max-width:900px;
+      }
+      .meta{
+        margin-top:12px;
+        display:flex; gap:10px; flex-wrap:wrap;
+      }
+      .chip{
+        display:inline-flex;
+        gap:8px;
+        align-items:center;
+        padding:8px 10px;
+        background:var(--chip);
+        border:1px solid var(--stroke);
+        border-radius:999px;
+        color:var(--muted);
+        font-size:12px;
+      }
+      .chip b{color:rgba(255,255,255,.86)}
+
+      .card{
+        margin-top:14px;
+        border:1px solid var(--stroke);
+        background:var(--panel);
+        border-radius:18px;
+        overflow:hidden;
+      }
+      .card-inner{padding:18px}
+
+      h2{
+        margin:20px 0 8px;
+        font-size:16px;
+        font-weight:900;
+        color:var(--red);
+        letter-spacing:.2px;
+      }
+      p{margin:0 0 10px; color:var(--text); line-height:1.55; font-size:13.5px}
+      ul{margin:0 0 12px 18px; padding:0; color:var(--text); line-height:1.55; font-size:13.5px}
+      li{margin:6px 0}
+
+      .note{
+        margin:12px 0 0;
+        padding:12px 12px;
+        border-radius:14px;
+        border:1px solid rgba(255,88,100,.28);
+        background:rgba(255,88,100,.08);
+        color:rgba(255,255,255,.86);
+        font-size:13px;
+        line-height:1.5;
+      }
+      .hr{height:1px; background:rgba(255,255,255,.10); margin:14px 0}
+
+      .grid3{
+        display:grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap:10px;
+        margin-top:10px;
+      }
+      @media (max-width:900px){ .grid3{grid-template-columns:1fr} }
+
+      .feature{
+        border:1px solid var(--stroke);
+        border-radius:16px;
+        background:rgba(255,255,255,.04);
+        padding:12px 12px;
+      }
+      .feature .k{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        font-size:12px;
+        color:rgba(255,255,255,.72);
+        margin-bottom:6px;
+      }
+      .dot{
+        width:8px; height:8px; border-radius:99px; display:inline-block;
+        background:var(--red);
+        box-shadow:0 0 0 6px rgba(255,88,100,.14);
+      }
+      .dot.ok{ background:rgba(52,199,89,1); box-shadow:0 0 0 6px rgba(52,199,89,.14);}
+      .dot.info{ background:rgba(0,215,255,1); box-shadow:0 0 0 6px rgba(0,215,255,.14);}
+      .dot.vio{ background:rgba(138,92,255,1); box-shadow:0 0 0 6px rgba(138,92,255,.14);}
+
+      .feature h3{
+        margin:0 0 6px;
+        font-size:14px;
+        font-weight:900;
+        color:rgba(255,255,255,.92);
+      }
+      .muted{color:var(--muted)}
+
+      .pill{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        padding:9px 11px;
+        border-radius:999px;
+        border:1px solid var(--stroke);
+        background:rgba(0,0,0,.22);
+        font-size:12.5px;
+        color:rgba(255,255,255,.78);
+        flex-wrap:wrap;
+      }
+      .kbd{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        padding:2px 6px;
+        border-radius:8px;
+        border:1px solid rgba(255,255,255,.14);
+        background:rgba(255,255,255,.06);
+        color:rgba(255,255,255,.86);
+      }
+
+      .cta{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:10px;
+      }
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        padding:11px 14px;
+        border-radius:14px;
+        border:1px solid var(--stroke);
+        background:rgba(255,255,255,.06);
+        color:rgba(255,255,255,.92);
+        font-size:13px;
+        font-weight:900;
+        text-decoration:none;
+      }
+      .btn.primary{
+        border:1px solid rgba(255,88,100,.38);
+        background:rgba(255,88,100,.14);
+        color:rgba(255,255,255,.95);
+      }
+      .btn:hover{filter:brightness(1.05)}
+      .small{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+      .footer{
+        margin-top:14px;
+        color:var(--muted2);
+        font-size:12.5px;
+        line-height:1.5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="wrap">
+      <section class="topbar" aria-label="Encabezado marketing">
+        <div class="brand">
+          <div>
+            <h1 class="title">CercaMe</h1>
+            <p class="subtitle">
+              Descubre personas, eventos y lugares <b>gay-friendly</b> cerca de ti. Una experiencia social moderna,
+              basada en ubicación real, con controles de privacidad y seguridad.
+            </p>
+          </div>
+        </div>
+
+        <div class="meta" aria-label="Metadatos">
+          <div class="chip"><b>Plataforma:</b> iOS</div>
+          <div class="chip"><b>Estado:</b> Beta / Pre-lanzamiento</div>
+          <div class="chip"><b>País:</b> España</div>
+          <div class="chip"><b>Contacto:</b> <a href="mailto:info.cercame@gmail.com">info.cercame@gmail.com</a></div>
+        </div>
+
+        <p class="note">
+          <b>Edad mínima:</b> 18+. CercaMe promueve un entorno seguro y respetuoso. Si necesitas ayuda, visita la página de soporte.
+        </p>
+
+        <div class="cta" aria-label="Acciones">
+          <a class="btn primary" href="./support.html">Centro de soporte</a>
+          <a class="btn" href="./privacy.html">Privacidad</a>
+          <a class="btn" href="./delete-account.html">Eliminar cuenta</a>
+        </div>
+        <p class="small" style="margin-top:10px">
+          Consejo: usa esta página como <b>URL de marketing</b> en App Store Connect.
+        </p>
+      </section>
+
+      <section class="card" aria-label="Qué ofrece CercaMe">
+        <div class="card-inner">
+          <h2>Lo que puedes hacer en CercaMe</h2>
+          <p class="muted">
+            Diseñado para conectar de forma real: cerca, rápido y con una estética moderna. Sin promesas vacías: funciones claras.
+          </p>
+
+          <div class="grid3" aria-label="Features">
+            <div class="feature">
+              <div class="k"><span class="dot"></span> Descubrir</div>
+              <h3>Personas cerca de ti</h3>
+              <p class="muted">Explora perfiles cercanos con distancias claras y filtros útiles.</p>
+            </div>
+
+            <div class="feature">
+              <div class="k"><span class="dot info"></span> Social</div>
+              <h3>Eventos y quedadas</h3>
+              <p class="muted">Encuentra eventos locales y planes para conectar fuera de la pantalla.</p>
+            </div>
+
+            <div class="feature">
+              <div class="k"><span class="dot vio"></span> Lugares</div>
+              <h3>Negocios gay-friendly</h3>
+              <p class="muted">Descubre bares, restaurantes y espacios inclusivos alrededor de ti.</p>
+            </div>
+
+            <div class="feature">
+              <div class="k"><span class="dot ok"></span> Seguridad</div>
+              <h3>Privacidad y control</h3>
+              <p class="muted">Opciones de visibilidad y herramientas para gestionar tu experiencia.</p>
+            </div>
+
+            <div class="feature">
+              <div class="k"><span class="dot warn"></span> Moderación</div>
+              <h3>Bloquear y reportar</h3>
+              <p class="muted">Herramientas para reportar abuso, spam o conductas inapropiadas.</p>
+            </div>
+
+            <div class="feature">
+              <div class="k"><span class="dot"></span> Confianza</div>
+              <h3>Verificación</h3>
+              <p class="muted">Funciones de confianza para reforzar seguridad y autenticidad.</p>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2>Preguntas rápidas</h2>
+          <ul>
+            <li><b>¿Es gratis?</b> Sí, actualmente CercaMe es gratuito.</li>
+            <li><b>¿Necesita ubicación?</b> Sí, para mostrar contenido cercano. Puedes ajustar permisos en iOS.</li>
+            <li><b>¿Puedo borrar mi cuenta?</b> Sí, desde la app o siguiendo la guía de eliminación.</li>
+          </ul>
+
+          <p class="note">
+            <b>Transparencia:</b> CercaMe no vende tus datos. La información se usa para operar la app, mejorar seguridad y ofrecer funciones basadas en proximidad.
+          </p>
+
+          <p class="footer">
+            © 2026 CercaMe — Operado desde España. Contacto: <a href="mailto:info.cercame@gmail.com">info.cercame@gmail.com</a><br />
+            Enlaces: <a href="./support.html">Soporte</a> · <a href="./privacy.html">Privacidad</a> · <a href="./delete-account.html">Eliminar cuenta</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
